@@ -1,0 +1,736 @@
+<!doctype html><html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Friends Avenue Cafe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Concept: one voice, taken from the café's own hiring posters: a high-contrast classical serif,
+   set in wide capitals for headings and in italic for the soft half of each line.
+   Shape system: arches (the café's light-box figures) frame featured photos; everything else
+   uses one 14px radius. Oat paper, espresso ink, plant green, and a poster sky for the careers band. */
+:root {
+  --bg: #F5EFE4;
+  --surface: #ECE3D3;
+  --ink: #2A1D15;
+  --muted: #6A5A4C;
+  --line: #DCD0BB;
+  --accent: #2F5641;
+  --accent-ink: #F5EFE4;
+  --mint: #BFE3CF;
+  --sky: #D6E6EA;
+  --sky-ink: #23382C;
+  --band: #22382C;
+  --on-band: #F5EFE4;
+  --band-muted: #B9CBBE;
+  --disc: #2A1D15;
+  --r: 14px;
+  --serif: "Cormorant Garamond", "Amiri", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15100C; --surface: #211913; --ink: #F1E8D8; --muted: #B5A592; --line: #33271E;
+    --accent: #A9D9BF; --accent-ink: #15100C; --sky: #182629; --sky-ink: #D6E6EA;
+    --band: #1C2A22; --on-band: #F1E8D8; --band-muted: #A9BCAF; --disc: #2F5641; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15100C; --surface: #211913; --ink: #F1E8D8; --muted: #B5A592; --line: #33271E;
+  --accent: #A9D9BF; --accent-ink: #15100C; --sky: #182629; --sky-ink: #D6E6EA;
+  --band: #1C2A22; --on-band: #F1E8D8; --band-muted: #A9BCAF; --disc: #2F5641; color-scheme: dark;
+}
+html[lang="ar"] { --serif: "Amiri", Georgia, serif; }
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: var(--bg); color: var(--ink); font-family: var(--serif); font-size: 1.16rem; font-weight: 500; line-height: 1.55; margin: 0; font-variant-numeric: lining-nums; transition: background .3s ease, color .3s ease; }
+html[lang="ar"] body { font-size: 1.08rem; font-weight: 400; line-height: 1.8; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+body.lb-open { overflow: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* type: one family, two moods */
+.mix { margin: 0; text-wrap: balance; line-height: 1; font-weight: 400; }
+.mix b { font-weight: 500; text-transform: uppercase; letter-spacing: .035em; }
+.mix em { font-style: italic; font-weight: 400; letter-spacing: 0; }
+html[lang="ar"] .mix { line-height: 1.35; }
+html[lang="ar"] .mix b { font-weight: 700; letter-spacing: 0; }
+html[lang="ar"] .mix em { font-style: normal; }
+h2.mix { font-size: clamp(2.3rem, 5.6vw, 4.2rem); }
+h2.mix em { font-size: 1.06em; }
+.label { font-size: .82rem; text-transform: uppercase; letter-spacing: .22em; font-weight: 600; color: var(--muted); margin: 0 0 18px; display: flex; align-items: center; gap: 12px; }
+.label::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+html[lang="ar"] .label { letter-spacing: 0; font-size: 1rem; }
+.lead { font-size: 1.24rem; color: var(--muted); max-width: 44ch; margin: 18px 0 0; }
+
+/* rotating logo */
+.disc { border-radius: 50%; background: var(--disc); display: grid; place-items: center; flex: none; }
+.spin { animation: spin 26s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none !important; } html { scroll-behavior: auto; } .btn, .zoom img { transition: none !important; } }
+
+/* header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); transition: background .3s ease; }
+.top .wrap { display: flex; align-items: center; gap: 18px; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-inline-end: auto; min-width: 0; }
+.brand .disc { width: 46px; height: 46px; }
+.brand .disc img { width: 40px; height: 40px; }
+.brand > span:last-child { font-weight: 600; font-size: 1.02rem; text-transform: uppercase; letter-spacing: .16em; white-space: nowrap; }
+nav.main { display: flex; gap: 26px; }
+nav.main a { text-decoration: none; font-weight: 500; font-size: 1.08rem; color: var(--muted); }
+nav.main a:hover { color: var(--ink); }
+.lang { display: flex; gap: 2px; border: 1px solid var(--line); padding: 3px; border-radius: 999px; }
+.lang button { font: 600 .82rem/1 var(--serif); letter-spacing: .06em; border: 0; background: transparent; color: var(--muted); padding: 7px 10px; border-radius: 999px; cursor: pointer; }
+.lang button[data-lang="ar"] { font-family: "Amiri", serif; letter-spacing: 0; font-size: .9rem; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.theme { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; flex: none; }
+.theme svg { width: 18px; height: 18px; }
+@media (max-width: 900px) {
+  html { scroll-padding-top: 118px; }
+  .top .wrap { flex-wrap: wrap; row-gap: 4px; }
+  nav.main { order: 5; width: 100%; overflow-x: auto; gap: 22px; padding-block: 2px; scrollbar-width: none; }
+  nav.main::-webkit-scrollbar { display: none; }
+  nav.main a { white-space: nowrap; font-size: 1.02rem; }
+}
+@media (max-width: 520px) { .brand > span:last-child { display: none; } .top .wrap { gap: 8px; } .lang button { padding: 7px 8px; } }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 26px; border-radius: 999px; font: 600 .86rem/1.1 var(--serif); text-transform: uppercase; letter-spacing: .12em; text-decoration: none; border: 1px solid var(--ink); color: var(--ink); background: transparent; cursor: pointer; transition: transform .15s ease, background .2s ease, color .2s ease; }
+html[lang="ar"] .btn { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 700; }
+.btn.solid { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.small { padding: 10px 16px; font-size: .78rem; }
+html[lang="ar"] .btn.small { font-size: .92rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+@media (hover: hover) { .btn:hover { transform: translateY(-2px); } .zoom:hover img { transform: scale(1.04); } }
+.zoom img { transition: transform .7s ease; }
+
+/* hero */
+.hero { position: relative; min-height: min(86vh, 780px); display: flex; align-items: flex-end; color: #FFFFFF; overflow: hidden; background: #1E1611; }
+@supports (min-height: 1svh) { .hero { min-height: min(86svh, 780px); } }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,13,9,.12) 0%, rgba(20,13,9,.22) 38%, rgba(20,13,9,.84) 100%); }
+.hero .wrap { position: relative; z-index: 2; padding-block: 120px clamp(32px, 5vw, 56px); }
+.hero .label { color: rgba(255,255,255,.85); }
+.hero h1 { font-size: clamp(3rem, 11vw, 8.6rem); }
+.hero h1 b { display: block; letter-spacing: .05em; }
+.hero h1 em { display: block; font-size: .78em; margin-top: -.02em; padding-inline-start: .9em; }
+html[lang="ar"] .hero h1 em { padding-inline-start: .4em; }
+.hero .lead { color: rgba(255,255,255,.9); }
+.hero .btn { border-color: rgba(255,255,255,.9); color: #FFFFFF; }
+.hero .btn.solid { background: var(--mint); border-color: var(--mint); color: #1B2A21; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 34px 0 0; padding: 18px 0 0; list-style: none; border-top: 1px solid rgba(255,255,255,.28); font-size: 1.02rem; color: rgba(255,255,255,.88); }
+.hero-facts li { display: flex; align-items: center; gap: 10px; }
+.hero-facts li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--mint); }
+.hero-ring { position: absolute; z-index: 2; inset-inline-end: clamp(-60px, -3vw, 0px); top: clamp(24px, 6vw, 70px); width: clamp(150px, 26vw, 330px); aspect-ratio: 1; opacity: .95; }
+.hero-ring img { width: 100%; height: 100%; }
+@media (max-width: 520px) {
+  .hero .wrap { padding-block: 96px 28px; }
+  .hero .actions .btn { flex: 1 1 100%; }
+  .hero-ring { top: 14px; width: 112px; inset-inline-end: -14px; }
+  .hero::after { background: linear-gradient(180deg, rgba(20,13,9,.1) 0%, rgba(20,13,9,.45) 30%, rgba(20,13,9,.9) 100%); }
+}
+
+section.block { padding-block: clamp(60px, 9vw, 120px); }
+section.flush { padding-top: 0; }
+@media (max-width: 520px) { section.block { padding-block: 56px; } section.flush { padding-top: 0; } }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; margin-bottom: clamp(28px, 4vw, 48px); }
+.head > div { min-width: 0; max-width: 680px; }
+
+/* shapes */
+.arch { border-radius: 999px 999px var(--r) var(--r); }
+.ph, .round { border-radius: var(--r); }
+
+/* intro */
+.intro .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 6vw, 88px); align-items: center; }
+.intro p.mix { font-size: clamp(1.9rem, 3.8vw, 3.1rem); line-height: 1.12; font-style: italic; }
+.intro p.mix b { font-style: normal; text-transform: none; letter-spacing: 0; font-weight: 600; }
+html[lang="ar"] .intro p.mix { font-style: normal; line-height: 1.5; }
+.intro-photos { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; align-items: stretch; }
+.intro-photos div { overflow: hidden; background: var(--surface); }
+.intro-photos div:nth-child(1) { grid-row: span 2; }
+.intro-photos div:nth-child(2), .intro-photos div:nth-child(3) { aspect-ratio: 4 / 5; }
+.intro-photos img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 820px) { .intro .wrap { grid-template-columns: 1fr; } }
+
+/* menu tiles: all three are arches */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tile { position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 4.2; text-decoration: none; color: #FFFFFF; background: var(--surface); }
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+.tile::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(20,13,9,.8)); }
+.tile span { position: absolute; z-index: 1; inset-inline: 22px; bottom: 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.tile span em { font-style: italic; font-size: clamp(1.7rem, 2.8vw, 2.3rem); line-height: 1; }
+html[lang="ar"] .tile span em { font-style: normal; }
+.tile span i { font-style: normal; font-size: .76rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 600; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+@media (max-width: 760px) {
+  .tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tiles .tile:first-child { grid-column: span 2; aspect-ratio: 4 / 3.4; }
+  .tile span i { display: none; }
+  .tile span { inset-inline: 16px; bottom: 14px; }
+}
+
+/* film strip + reels */
+.strip, .reels { display: grid; grid-auto-flow: column; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; margin-top: 32px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.strip { grid-auto-columns: clamp(220px, 25vw, 310px); }
+.strip .ph { aspect-ratio: 4 / 5; scroll-snap-align: start; }
+.reels { grid-auto-columns: clamp(168px, 18vw, 230px); }
+.reels video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--r); background: var(--surface); scroll-snap-align: start; display: block; cursor: pointer; }
+.hint { font-size: 1rem; color: var(--muted); margin: 10px 0 0; font-style: italic; }
+html[lang="ar"] .hint { font-style: normal; }
+.ph { display: block; width: 100%; padding: 0; border: 0; overflow: hidden; cursor: zoom-in; background: var(--surface); }
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+
+/* mosaic */
+.mosaic { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(140px, 17vw, 220px); grid-auto-flow: dense; gap: 12px; }
+.mosaic .big { grid-column: span 2; grid-row: span 2; }
+.mosaic .tall { grid-row: span 2; }
+.mosaic .wide { grid-column: span 2; }
+@media (max-width: 760px) { .mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; gap: 8px; } }
+
+/* reviews */
+.reviews { background: var(--surface); }
+.rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); border-top: 1px solid var(--line); margin-top: 36px; }
+.rev { margin: 0; padding: 30px 30px 30px 0; display: flex; flex-direction: column; gap: 14px; min-width: 0; border-bottom: 1px solid var(--line); }
+html[dir="rtl"] .rev { padding: 30px 0 30px 30px; }
+.rev .stars { color: var(--accent); letter-spacing: .2em; font-size: .9rem; font-family: system-ui, sans-serif; }
+.rev blockquote { margin: 0; font-style: italic; font-weight: 400; font-size: clamp(1.4rem, 2vw, 1.62rem); line-height: 1.28; direction: ltr; text-align: start; flex: 1; font-family: "Cormorant Garamond", Georgia, serif; }
+.rev cite { font-style: normal; font-size: .98rem; color: var(--muted); direction: ltr; text-align: start; }
+.rev cite b { color: var(--ink); font-weight: 600; }
+.rev-src { font-size: 1rem; color: var(--muted); margin: 20px 0 0; font-style: italic; }
+html[lang="ar"] .rev-src { font-style: normal; }
+
+/* careers */
+.careers { background: var(--sky); color: var(--sky-ink); }
+.careers .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.careers .label, .careers .lead { color: inherit; opacity: .8; }
+.posters { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.posters div { overflow: hidden; aspect-ratio: 871 / 1278; background: var(--surface); box-shadow: 0 18px 40px -24px rgba(20, 40, 45, .45); }
+.posters div:nth-child(2) { margin-top: 0; }
+.posters img { width: 100%; height: 100%; object-fit: cover; }
+.roles { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.roles li { border: 1px solid currentColor; border-radius: 999px; padding: 6px 16px; font-style: italic; font-size: 1.12rem; }
+html[lang="ar"] .roles li { font-style: normal; }
+.mail { margin-top: 30px; display: flex; flex-direction: column; gap: 12px; }
+.mail small { font-size: .8rem; text-transform: uppercase; letter-spacing: .2em; font-weight: 600; opacity: .8; }
+html[lang="ar"] .mail small { letter-spacing: 0; font-size: 1rem; }
+.mail b { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 500; direction: ltr; unicode-bidi: isolate; text-align: start; overflow-wrap: anywhere; }
+.careers .btn { border-color: currentColor; color: inherit; }
+.careers .btn.solid { background: var(--sky-ink); border-color: var(--sky-ink); color: var(--sky); }
+@media (max-width: 820px) { .careers .wrap { grid-template-columns: 1fr; } .posters { max-width: 520px; } }
+
+/* branches */
+.branch-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.branch-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: 8px 28px; align-items: center; padding-block: 22px; border-bottom: 1px solid var(--line); }
+.branch-list h3 { margin: 0; font-weight: 600; font-size: clamp(1.25rem, 2vw, 1.55rem); text-transform: uppercase; letter-spacing: .06em; line-height: 1.15; }
+html[lang="ar"] .branch-list h3 { letter-spacing: 0; font-weight: 700; }
+.branch-list address { font-style: normal; color: var(--muted); font-size: 1.02rem; overflow-wrap: anywhere; }
+.branch-list .tel { display: inline-block; margin-top: 6px; font-size: 1.08rem; font-weight: 600; text-decoration: none; direction: ltr; unicode-bidi: isolate; }
+.branch-list .tel:hover { color: var(--accent); }
+.branch-list .acts { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: flex-end; }
+.branch-list a.map { text-decoration: none; font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; border-bottom: 1px solid currentColor; padding-bottom: 2px; white-space: nowrap; }
+.branch-list a.map:hover { color: var(--accent); }
+.branch-list a.book { text-decoration: none; font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; padding: 10px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); white-space: nowrap; }
+html[lang="ar"] .branch-list a.map, html[lang="ar"] .branch-list a.book { text-transform: none; letter-spacing: 0; font-size: .95rem; }
+@media (max-width: 700px) { .branch-list li { grid-template-columns: 1fr; } .branch-list .acts { justify-content: flex-start; margin-top: 4px; } }
+
+/* order */
+.order { background: var(--band); color: var(--on-band); position: relative; overflow: hidden; }
+.order .label, .order .lead { color: var(--band-muted); }
+.order h2.mix { font-size: clamp(2.6rem, 7.4vw, 6rem); }
+.order .btn { border-color: var(--on-band); color: var(--on-band); }
+.order .btn.solid { background: var(--mint); border-color: var(--mint); color: #1B2A21; }
+.order-ring { position: absolute; inset-inline-end: -60px; top: -60px; width: clamp(200px, 30vw, 380px); aspect-ratio: 1; opacity: .14; pointer-events: none; }
+.order-ring img { width: 100%; height: 100%; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 48px; border-top: 1px solid rgba(255,255,255,.18); }
+.contact > div { padding: 22px 24px 22px 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+html[dir="rtl"] .contact > div { padding: 22px 0 22px 24px; }
+.contact small { font-size: .78rem; text-transform: uppercase; letter-spacing: .2em; color: var(--band-muted); font-weight: 600; }
+html[lang="ar"] .contact small { letter-spacing: 0; font-size: 1rem; }
+.contact b { font-weight: 600; font-size: 1.45rem; direction: ltr; unicode-bidi: isolate; text-align: start; }
+.contact .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+footer { background: var(--band); color: var(--band-muted); border-top: 1px solid rgba(255,255,255,.12); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding-block: 28px; font-size: 1.02rem; }
+footer .disc { width: 64px; height: 64px; background: transparent; }
+footer .disc img { width: 64px; height: 64px; }
+footer p { margin: 0; }
+footer a { text-decoration: none; border-bottom: 1px solid currentColor; }
+footer .note { margin-inline-start: auto; font-size: .92rem; font-style: italic; max-width: 40ch; }
+@media (max-width: 700px) { footer .note { margin-inline-start: 0; } }
+
+/* one voice: outside the hero heading everything is the body face, regular, sentence case */
+.mix b, .mix em, .label, .btn, .lang button, .brand > span:last-child, .tile span em, .tile span i,
+.branch-list h3, .branch-list a.map, .branch-list a.book, .branch-list .tel, .mail small, .mail b,
+.contact small, .contact b, .rev blockquote, .rev cite, .rev cite b, .rev-src, .hint, .roles li,
+footer .note, .intro p.mix, nav.main a, .hero-facts, .lead {
+  font-family: var(--serif) !important; font-weight: 500 !important; font-style: normal !important;
+  text-transform: none !important; letter-spacing: normal !important;
+}
+h2.mix { line-height: 1.1; }
+h2.mix em { font-size: 1em; }
+.label::before { display: none; }
+.label { font-size: 1.05rem; color: var(--muted); }
+.btn { font-size: 1.05rem; }
+.btn.small { font-size: .98rem; }
+.branch-list h3 { font-size: clamp(1.35rem, 2vw, 1.65rem); }
+.branch-list a.map, .branch-list a.book { font-size: 1rem; }
+/* the hero heading keeps its two voices: wide capitals + italic */
+.hero h1.mix b { font-weight: 500 !important; text-transform: uppercase !important; letter-spacing: .05em !important; }
+.hero h1.mix em { font-style: italic !important; font-weight: 400 !important; }
+html[lang="ar"] .hero h1.mix b { letter-spacing: 0 !important; font-weight: 700 !important; }
+html[lang="ar"] .hero h1.mix em { font-style: normal !important; }
+
+/* lightbox */
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(15, 10, 7, .95); display: grid; place-items: center; padding: 60px 16px; }
+.lb img { max-width: min(100%, 1100px); max-height: 100%; object-fit: contain; border-radius: 10px; }
+.lb button { position: absolute; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #F5EFE4; color: #2A1D15; font-size: 1.3rem; cursor: pointer; }
+.lb .x { top: max(14px, env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); }
+.lb .prev { left: max(10px, env(safe-area-inset-left, 0px)); top: calc(50% - 23px); }
+.lb .next { right: max(10px, env(safe-area-inset-right, 0px)); top: calc(50% - 23px); }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Friends Avenue">
+      <span class="disc"><img class="spin" src="images/logo-white.png" alt=""></span>
+      <span>Friends Avenue</span>
+    </a>
+    <nav class="main">
+      <a href="#menu" data-i18n="nav_menu">Menu</a>
+      <a href="#space" data-i18n="nav_gallery">Gallery</a>
+      <a href="#branches" data-i18n="nav_branches">Branches</a>
+      <a href="#order" data-i18n="nav_order">Order</a>
+      <a href="#careers" data-i18n="nav_careers">Careers</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+      <button type="button" data-lang="ru" aria-pressed="false">РУС</button>
+    </div>
+    <button class="theme" type="button" id="themeBtn" aria-label="Switch theme">
+      <svg id="icoMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg id="icoSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" hidden><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="hero-bg" src="images/p30.jpg" srcset="images/p30-m.jpg 1000w, images/p30.jpg 2000w" sizes="100vw" alt="" fetchpriority="high">
+    <div class="hero-ring" aria-hidden="true"><img class="spin" src="images/logo-white.png" alt=""></div>
+    <div class="wrap">
+      <p class="label" data-i18n="eyebrow">Café · 9 branches across Dubai</p>
+      <h1 class="mix" data-i18n-html="h1"><b>Breakfast</b><em>with friends.</em></h1>
+      <p class="lead" data-i18n="sub">Eggs, toast, bowls and something sweet. Come in from 7am, stay for breakfast till 3pm.</p>
+      <div class="actions">
+        <a class="btn solid" href="https://oddmenu.com/p/friends-avenue-cafe" target="_blank" rel="noopener" data-i18n="cta_menu">See the menu</a>
+        <a class="btn" href="https://deliveroo.ae/menu/dubai/dubai-island-district/friends-avenue-cafe0?utm_campaign=organic&utm_medium=referrer&utm_source=menu_share" target="_blank" rel="noopener" data-i18n="cta_order">Order on Deliveroo</a>
+        <a class="btn" href="https://www.talabat.com/uae/friends-avenue-cafe-jlt" target="_blank" rel="noopener" data-i18n="cta_talabat">Order on Talabat</a>
+      </div>
+      <ul class="hero-facts">
+        <li data-i18n="f1">Open from 7am</li>
+        <li data-i18n="f2">Breakfast till 3pm</li>
+        <li data-i18n="f3">9 branches across Dubai</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block intro">
+    <div class="wrap">
+      <div>
+        <p class="label" data-i18n="about_label">The café</p>
+        <p class="mix" data-i18n-html="about_h">A long counter, <b>cakes</b> under glass and <b>plants</b> in every corner.</p>
+        <p class="lead" data-i18n="about_p">Light wood, warm tiles and soft light. Tables made for staying a little longer than planned.</p>
+      </div>
+      <div class="intro-photos" aria-hidden="true">
+        <div class="arch"><img src="images/c35.jpg" alt=""></div>
+        <div class="round"><img src="images/c37.jpg" alt=""></div>
+        <div class="round"><img src="images/c36.jpg" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block flush" id="menu">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="label" data-i18n="nav_menu">Menu</p>
+          <h2 class="mix" data-i18n-html="menu_h"><b>Pick</b> <em>your plate</em></h2>
+          <p class="lead" data-i18n="menu_p">The full menu with prices lives on Oddmenu.</p>
+        </div>
+        <a class="btn solid" href="https://oddmenu.com/p/friends-avenue-cafe" target="_blank" rel="noopener" data-i18n="menu_cta">Open the full menu</a>
+      </div>
+      <div class="tiles">
+        <a class="tile arch zoom" href="https://oddmenu.com/p/friends-avenue-cafe" target="_blank" rel="noopener"><img src="images/p19.jpg" alt=""><span><em data-i18n="t1">Breakfast</em><i data-i18n="t_go">Menu ↗</i></span></a>
+        <a class="tile arch zoom" href="https://oddmenu.com/p/friends-avenue-cafe" target="_blank" rel="noopener"><img src="images/p21.jpg" alt=""><span><em data-i18n="t2">Sweet breakfast</em><i data-i18n="t_go">Menu ↗</i></span></a>
+        <a class="tile arch zoom" href="https://oddmenu.com/p/friends-avenue-cafe" target="_blank" rel="noopener"><img src="images/drink.jpg" alt=""><span><em data-i18n="t3">Drinks</em><i data-i18n="t_go">Menu ↗</i></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block flush" id="table">
+    <div class="wrap">
+      <p class="label" data-i18n="strip_label">From the kitchen</p>
+      <h2 class="mix" data-i18n-html="strip_h"><b>On</b> <em>the table</em></h2>
+      <div class="strip" id="strip"></div>
+      <p class="hint" data-i18n="strip_hint">Swipe for more · tap a photo to open it</p>
+    </div>
+  </section>
+
+  <section class="block flush" id="reels">
+    <div class="wrap">
+      <p class="label" data-i18n="reels_label">Video</p>
+      <h2 class="mix" data-i18n-html="reels_h"><b>Behind</b> <em>the counter</em></h2>
+      <div class="reels" id="reelRow">
+        <video muted loop playsinline preload="metadata" poster="images/r1.jpg" src="video/r1.mp4"></video>
+        <video muted loop playsinline preload="metadata" poster="images/r2.jpg" src="video/r2.mp4"></video>
+        <video muted loop playsinline preload="metadata" poster="images/r3.jpg" src="video/r3.mp4"></video>
+        <video muted loop playsinline preload="metadata" poster="images/r4.jpg" src="video/r4.mp4"></video>
+        <video muted loop playsinline preload="metadata" poster="images/r5.jpg" src="video/r5.mp4"></video>
+        <video muted loop playsinline preload="metadata" poster="images/r6.jpg" src="video/r6.mp4"></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="block flush" id="space">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="label" data-i18n="nav_gallery">Gallery</p>
+          <h2 class="mix" data-i18n-html="space_h"><em>Come for breakfast,</em> <b>stay</b> <em>a while</em></h2>
+        </div>
+      </div>
+      <div class="mosaic" id="mosaic"></div>
+    </div>
+  </section>
+
+  <section class="block reviews" id="reviews">
+    <div class="wrap">
+      <p class="label" data-i18n="rev_label">Reviews</p>
+      <h2 class="mix" data-i18n-html="rev_h"><b>Guests</b> <em>say</em></h2>
+      <div class="rev-grid">
+        <figure class="rev">
+          <span class="stars" aria-label="5 / 5">★★★★★</span>
+          <blockquote>“The food is always fresh and delicious, and the prices are very reasonable for Dubai.”</blockquote>
+          <cite><b>Aigul Z.</b> · Google Maps</cite>
+        </figure>
+        <figure class="rev">
+          <span class="stars" aria-label="5 / 5">★★★★★</span>
+          <blockquote>“Jonalyn was incredibly attentive and clearly knew the menu very well—we followed all her suggestions and didn’t regret a single one.”</blockquote>
+          <cite><b>Rosymar C.</b> · JLT · Google Maps</cite>
+        </figure>
+        <figure class="rev">
+          <span class="stars" aria-label="5 / 5">★★★★★</span>
+          <blockquote>“The food was fresh, delicious, and beautifully presented. The coffee was excellent, and the atmosphere was cozy and welcoming.”</blockquote>
+          <cite><b>Nikita P.</b> · Google Maps</cite>
+        </figure>
+        <figure class="rev">
+          <span class="stars" aria-label="5 / 5">★★★★★</span>
+          <blockquote>“Very nice food and friendly service, everything was great and the atmosphere was cozy!”</blockquote>
+          <cite><b>Ai Kyen G.</b> · Google Maps</cite>
+        </figure>
+      </div>
+      <p class="rev-src" data-i18n="rev_src">Excerpts from guest reviews on Google Maps, in the original English.</p>
+    </div>
+  </section>
+
+  <section class="block" id="branches">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="label" data-i18n="nav_branches">Branches</p>
+          <h2 class="mix" data-i18n-html="br_h"><b>9</b> <em>places to meet</em></h2>
+          <p class="lead" data-i18n="br_p">Nine branches across Dubai. Call, find it on the map or book a table.</p>
+        </div>
+      </div>
+      <ul class="branch-list" id="branchList"></ul>
+    </div>
+  </section>
+
+  <section class="block careers" id="careers">
+    <div class="wrap">
+      <div>
+        <p class="label" data-i18n="nav_careers">Careers</p>
+        <h2 class="mix" data-i18n-html="job_h"><b>We are</b> <em>hiring</em></h2>
+        <p class="lead" data-i18n="job_p">Join the team behind the counter and in the kitchen. Open positions:</p>
+        <ul class="roles">
+          <li data-i18n="job_r1">Waiters</li>
+          <li data-i18n="job_r2">Baristas</li>
+          <li data-i18n="job_r3">Line cooks</li>
+        </ul>
+        <div class="mail">
+          <small data-i18n="job_send">Send your CV</small>
+          <b>talents@friendsavenue.ae</b>
+          <div class="actions" style="margin-top:6px">
+            <a class="btn solid small" href="mailto:talents@friendsavenue.ae?subject=CV" data-i18n="job_btn">Email your CV</a>
+            <button class="btn small" type="button" data-copy="talents@friendsavenue.ae" data-i18n="c_copy">Copy</button>
+          </div>
+        </div>
+      </div>
+      <div class="posters" aria-hidden="true">
+        <div class="arch"><img src="images/hire1.jpg" alt="" loading="lazy"></div>
+        <div class="arch"><img src="images/hire2.jpg" alt="" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block order" id="order">
+    <div class="order-ring" aria-hidden="true"><img class="spin" src="images/logo-white.png" alt=""></div>
+    <div class="wrap" style="position:relative">
+      <p class="label" data-i18n="nav_order">Order</p>
+      <h2 class="mix" data-i18n-html="or_h"><b>Hungry?</b> <em>Order in.</em></h2>
+      <p class="lead" data-i18n="or_p">Get it delivered with Deliveroo or Talabat, or message us on WhatsApp.</p>
+      <div class="actions">
+        <a class="btn solid" href="https://deliveroo.ae/menu/dubai/dubai-island-district/friends-avenue-cafe0?utm_campaign=organic&utm_medium=referrer&utm_source=menu_share" target="_blank" rel="noopener" data-i18n="cta_order">Order on Deliveroo</a>
+        <a class="btn" href="https://www.talabat.com/uae/friends-avenue-cafe-jlt" target="_blank" rel="noopener" data-i18n="cta_talabat">Order on Talabat</a>
+        <a class="btn" href="https://oddmenu.com/p/friends-avenue-cafe" target="_blank" rel="noopener" data-i18n="nav_menu">Menu</a>
+      </div>
+      <div class="contact">
+        <div>
+          <small data-i18n="c_wa">WhatsApp</small>
+          <b>+971 54 576 3333</b>
+          <div class="row">
+            <a class="btn small" href="https://wa.me/971545763333" target="_blank" rel="noopener" data-i18n="c_wa_btn">Message us</a>
+            <button class="btn small" type="button" data-copy="+971545763333" data-i18n="c_copy">Copy</button>
+          </div>
+        </div>
+        <div>
+          <small data-i18n="c_ph">Creek Beach branch</small>
+          <b>04 577 8187</b>
+          <div class="row">
+            <a class="btn small" href="tel:+97145778187" data-i18n="c_call">Call</a>
+            <button class="btn small" type="button" data-copy="045778187" data-i18n="c_copy">Copy</button>
+          </div>
+        </div>
+        <div>
+          <small>Instagram</small>
+          <b>@friendsavenue</b>
+          <div class="row">
+            <a class="btn small" href="https://www.instagram.com/friendsavenue" target="_blank" rel="noopener" data-i18n="c_ig">Follow</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="disc"><img class="spin" src="images/logo-white.png" alt=""></span>
+    <p data-i18n="foot_hours">Open from 7am · Breakfast till 3pm</p>
+    <p><a href="#careers" data-i18n="nav_careers">Careers</a></p>
+    <p class="note" data-i18n="foot_note">Website concept. Not the official Friends Avenue site.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" type="button" id="lbx" aria-label="Close">✕</button>
+  <button class="prev" type="button" id="lbp" aria-label="Previous">‹</button>
+  <img id="lbi" alt="">
+  <button class="next" type="button" id="lbn" aria-label="Next">›</button>
+</div>
+
+<script>
+var I18N = {
+  en: {
+    nav_menu:"Menu", nav_gallery:"Gallery", nav_branches:"Branches", nav_order:"Order", nav_careers:"Careers",
+    eyebrow:"Café · 9 branches across Dubai", h1:"<b>Breakfast</b><em>with friends.</em>",
+    sub:"Eggs, toast, bowls and something sweet. Come in from 7am, stay for breakfast till 3pm.",
+    cta_menu:"See the menu", cta_order:"Order on Deliveroo", cta_talabat:"Order on Talabat",
+    f1:"Open from 7am", f2:"Breakfast till 3pm", f3:"9 branches across Dubai",
+    about_label:"The café", about_h:"A long counter, <b>cakes</b> under glass and <b>plants</b> in every corner.",
+    about_p:"Light wood, warm tiles and soft light. Tables made for staying a little longer than planned.",
+    menu_h:"<b>Pick</b> <em>your plate</em>", menu_p:"The full menu with prices lives on Oddmenu.",
+    t1:"Breakfast", t2:"Sweet breakfast", t3:"Drinks", t_go:"Menu ↗", menu_cta:"Open the full menu",
+    strip_label:"From the kitchen", strip_h:"<b>On</b> <em>the table</em>", strip_hint:"Swipe for more · tap a photo to open it",
+    reels_label:"Video", reels_h:"<b>Behind</b> <em>the counter</em>",
+    space_h:"<em>Come for breakfast,</em> <b>stay</b> <em>a while</em>",
+    rev_label:"Reviews", rev_h:"<b>Guests</b> <em>say</em>", rev_src:"Excerpts from guest reviews on Google Maps, in the original English.",
+    br_h:"<b>9</b> <em>places to meet</em>", br_p:"Nine branches across Dubai. Call, find it on the map or book a table.",
+    br_map:"Google Maps ↗", br_book:"Book a table",
+    job_h:"<b>We are</b> <em>hiring</em>", job_p:"Join the team behind the counter and in the kitchen. Open positions:",
+    job_r1:"Waiters", job_r2:"Baristas", job_r3:"Line cooks", job_send:"Send your CV", job_btn:"Email your CV",
+    or_h:"<b>Hungry?</b> <em>Order in.</em>", or_p:"Get it delivered with Deliveroo or Talabat, or message us on WhatsApp.",
+    c_wa:"WhatsApp", c_wa_btn:"Message us", c_copy:"Copy", c_copied:"Copied", c_ph:"Creek Beach branch", c_call:"Call", c_ig:"Follow",
+    foot_hours:"Open from 7am · Breakfast till 3pm", foot_note:"Website concept. Not the official Friends Avenue site.",
+    theme_dark:"Switch to dark theme", theme_light:"Switch to light theme"
+  },
+  ar: {
+    nav_menu:"القائمة", nav_gallery:"الصور", nav_branches:"الفروع", nav_order:"اطلب", nav_careers:"وظائف",
+    eyebrow:"مقهى · 9 فروع في دبي", h1:"<b>فطور</b><em>مع الأصدقاء.</em>",
+    sub:"بيض وخبز محمص وأطباق وأشياء حلوة. نفتح من السابعة صباحاً ونقدّم الفطور حتى الثالثة عصراً.",
+    cta_menu:"شاهد القائمة", cta_order:"اطلب عبر Deliveroo", cta_talabat:"اطلب عبر Talabat",
+    f1:"نفتح من 7 صباحاً", f2:"الفطور حتى 3 عصراً", f3:"9 فروع في دبي",
+    about_label:"المقهى", about_h:"طاولة طويلة، <b>كيك</b> خلف الزجاج و<b>نباتات</b> في كل زاوية.",
+    about_p:"خشب فاتح وبلاط دافئ وإضاءة ناعمة. طاولات تدعوك للبقاء أطول قليلاً مما خططت.",
+    menu_h:"<b>اختر</b> <em>طبقك</em>", menu_p:"القائمة الكاملة مع الأسعار على Oddmenu.",
+    t1:"الفطور", t2:"فطور حلو", t3:"المشروبات", t_go:"القائمة ↗", menu_cta:"افتح القائمة الكاملة",
+    strip_label:"من المطبخ", strip_h:"<b>على</b> <em>الطاولة</em>", strip_hint:"اسحب لرؤية المزيد · اضغط على الصورة لفتحها",
+    reels_label:"فيديو", reels_h:"<b>خلف</b> <em>الكاونتر</em>",
+    space_h:"<em>تعال للفطور</em> <b>وابقَ</b> <em>قليلاً</em>",
+    rev_label:"آراء الضيوف", rev_h:"<b>ماذا</b> <em>يقول ضيوفنا</em>", rev_src:"مقتطفات من تقييمات الضيوف على خرائط Google باللغة الإنجليزية الأصلية.",
+    br_h:"<b>9</b> <em>أماكن للقاء</em>", br_p:"تسعة فروع في دبي. اتصل بالفرع أو افتحه على الخريطة أو احجز طاولة.",
+    br_map:"خرائط Google ↗", br_book:"احجز طاولة",
+    job_h:"<b>نحن</b> <em>نوظّف</em>", job_p:"انضم إلى فريقنا خلف الكاونتر وفي المطبخ. الوظائف المتاحة:",
+    job_r1:"نوادل", job_r2:"باريستا", job_r3:"طهاة", job_send:"أرسل سيرتك الذاتية", job_btn:"أرسل سيرتك الذاتية",
+    or_h:"<b>جائع؟</b> <em>اطلب الآن.</em>", or_p:"اطلب التوصيل عبر Deliveroo أو Talabat، أو راسلنا على واتساب.",
+    c_wa:"واتساب", c_wa_btn:"راسلنا", c_copy:"نسخ", c_copied:"تم النسخ", c_ph:"فرع كريك بيتش", c_call:"اتصل", c_ig:"تابعنا",
+    foot_hours:"نفتح من 7 صباحاً · الفطور حتى 3 عصراً", foot_note:"تصميم تجريبي للموقع، وليس الموقع الرسمي لـ Friends Avenue.",
+    theme_dark:"الوضع الداكن", theme_light:"الوضع الفاتح"
+  },
+  ru: {
+    nav_menu:"Меню", nav_gallery:"Галерея", nav_branches:"Филиалы", nav_order:"Заказ", nav_careers:"Вакансии",
+    eyebrow:"Кафе · 9 филиалов в Дубае", h1:"<b>Завтрак</b><em>с друзьями.</em>",
+    sub:"Яйца, тосты, боулы и что-нибудь сладкое. Приходите с 7:00, завтраки подаём до 15:00.",
+    cta_menu:"Смотреть меню", cta_order:"Заказать в Deliveroo", cta_talabat:"Заказать в Talabat",
+    f1:"Открыты с 7:00", f2:"Завтраки до 15:00", f3:"9 филиалов в Дубае",
+    about_label:"О кафе", about_h:"Длинная стойка, <b>десерты</b> под стеклом и <b>зелень</b> в каждом углу.",
+    about_p:"Светлое дерево, тёплая плитка и мягкий свет. Столы, за которыми хочется задержаться.",
+    menu_h:"<b>Выберите</b> <em>блюдо</em>", menu_p:"Полное меню с ценами на Oddmenu.",
+    t1:"Завтраки", t2:"Сладкие завтраки", t3:"Напитки", t_go:"Меню ↗", menu_cta:"Открыть полное меню",
+    strip_label:"С кухни", strip_h:"<b>На</b> <em>столе</em>", strip_hint:"Листайте вбок · нажмите на фото, чтобы открыть",
+    reels_label:"Видео", reels_h:"<b>За</b> <em>стойкой</em>",
+    space_h:"<em>Заходите на завтрак,</em> <b>оставайтесь</b> <em>подольше</em>",
+    rev_label:"Отзывы", rev_h:"<b>Что</b> <em>говорят гости</em>", rev_src:"Фрагменты отзывов гостей в Google Maps, в оригинале на английском.",
+    br_h:"<b>9</b> <em>мест для встречи</em>", br_p:"Девять филиалов по Дубаю. Позвоните, откройте на карте или забронируйте стол.",
+    br_map:"Google Maps ↗", br_book:"Забронировать стол",
+    job_h:"<b>Мы</b> <em>нанимаем</em>", job_p:"Присоединяйтесь к команде за стойкой и на кухне. Открытые вакансии:",
+    job_r1:"Официанты", job_r2:"Бариста", job_r3:"Повара", job_send:"Отправьте резюме", job_btn:"Отправить резюме",
+    or_h:"<b>Проголодались?</b> <em>Закажите.</em>", or_p:"Доставка через Deliveroo или Talabat, или напишите нам в WhatsApp.",
+    c_wa:"WhatsApp", c_wa_btn:"Написать", c_copy:"Копировать", c_copied:"Скопировано", c_ph:"Филиал Creek Beach", c_call:"Позвонить", c_ig:"Подписаться",
+    foot_hours:"Открыты с 7:00 · Завтраки до 15:00", foot_note:"Концепт сайта. Не официальный сайт Friends Avenue.",
+    theme_dark:"Тёмная тема", theme_light:"Светлая тема"
+  }
+};
+
+var Z = "https://www.zomato.com/dubai/";
+var BRANCHES = [
+  { n:{en:"Creek Harbour", ar:"ميناء خور دبي", ru:"Крик Харбор"}, addr:"Creek Beach Phase 3 - Al Kheeran First - Dubai Creek Harbour - Dubai", q:"Friends Avenue Cafe Creek Beach Dubai Creek Harbour", tel:"04 577 8187" },
+  { n:{en:"Arabian Ranches 3", ar:"أرابيان رانشز 3", ru:"Арабиан Ранчес 3"}, addr:"Arabian Ranches 3 by Emaar - Wadi Al Safa 5 - Dubai", q:"Friends Avenue Cafe AR3 Arabian Ranches 3 Dubai", tel:"04 572 9613" },
+  { n:{en:"JLT", ar:"أبراج بحيرات الجميرا", ru:"JLT"}, addr:"Fortune Executive - Ground Floor - Cluster T - Jumeirah Lakes Towers - Dubai", q:"Friends Avenue Cafe Fortune Executive JLT Dubai", tel:"04 554 5813", book:Z+"friends-avenue-1-jumeirah-lake-towers/book" },
+  { n:{en:"Al Thanya", ar:"الثنية", ru:"Аль-Таня"}, addr:"Mall - Shop 15 Al Thanya St - Umm Al Sheif - Dubai", q:"Friends Avenue Cafe Al Thanyah Dubai", tel:"04 548 8662", book:Z+"friends-avenue-al-safa/book" },
+  { n:{en:"Sobha Hartland", ar:"صبحا هارتلاند", ru:"Собха Хартленд"}, addr:"58H4+36H - Nad Al Sheba 1 - Dubai", q:"Friends Avenue Cafe Sobha Hartland Dubai", tel:"058 551 1991", book:Z+"friends-avenue-nad-al-sheba/book" },
+  { n:{en:"Springs Souk", ar:"سوق سبرينغز", ru:"Спрингс Сук"}, addr:"Springs Souk - Al Thanyah Fourth - Dubai", q:"Friends Avenue Cafe Springs Souk Dubai", tel:"04 552 1826", book:Z+"friends-avenue-cafe-emirates-hills/book" },
+  { n:{en:"The Valley", ar:"ذا فالي", ru:"Зе Вэлли"}, addr:"The Valley Pavilion, Emaar The Valley - Unit 1 - Al Ain - Dubai Rd - Al Yufrah 1 - Dubai", q:"Friends Avenue Cafe The Valley Pavilion Dubai", tel:"04 558 7585" },
+  { n:{en:"Motor City", ar:"مدينة السيارات", ru:"Мотор-Сити"}, addr:"26WQ+9M3 The Ribbon Mall - Restaurant 2 - Al Hebiah First - Dubai Motor City - Dubai", q:"Friends Avenue Cafe The Ribbon Mall Motor City Dubai", tel:"04 243 2866", book:Z+"friends-avenue-motor-city/book" },
+  { n:{en:"Silicon Central", ar:"سيليكون سنترال", ru:"Силикон Сентрал"}, addr:"Ground Floor, Silicon Central Mall - Dubai Silicon Oasis - Dubai", q:"Friends Avenue Cafe Silicon Oasis Dubai", tel:"04 529 9118", book:Z+"friends-avenue-dubai-silicon-oasis-dso/book" }
+];
+var STRIP = ["p17","p08","p25","p00","p14","p23","p20","p11","p16","p26","p02","p18","p24","p06"];
+var MOSAIC = [["c41","big"],["p28","tall"],["c33",""],["p31",""],["p29","tall"],["c44","wide"],["c32",""],["c43","wide"],["p15",""],["c34","tall"],["c38",""],["p27",""],["c39","tall"],["c42","wide"]];
+var ALL = STRIP.concat(MOSAIC.map(function (m) { return m[0]; }));
+
+var lang = "en";
+function t(k) { var d = I18N[lang] || I18N.en; return d[k] !== undefined ? d[k] : I18N.en[k]; }
+function mapUrl(b) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(b.q); }
+function telHref(n) { return "tel:+971" + n.replace(/\D/g, "").replace(/^0/, ""); }
+
+function photoBtn(p, cls) {
+  var b = document.createElement("button"); b.type = "button"; b.className = "ph zoom" + (cls ? " " + cls : "");
+  b.setAttribute("aria-label", "Photo " + (ALL.indexOf(p) + 1));
+  var im = document.createElement("img"); im.src = "images/" + p + ".jpg"; im.alt = ""; im.decoding = "async"; im.loading = "lazy";
+  b.appendChild(im); b.addEventListener("click", function () { openLb(ALL.indexOf(p)); });
+  return b;
+}
+var strip = document.getElementById("strip"); STRIP.forEach(function (p) { strip.appendChild(photoBtn(p)); });
+var mosaic = document.getElementById("mosaic"); MOSAIC.forEach(function (m) { mosaic.appendChild(photoBtn(m[0], m[1])); });
+
+function renderBranches() {
+  var ul = document.getElementById("branchList"); ul.innerHTML = "";
+  BRANCHES.forEach(function (b) {
+    var li = document.createElement("li");
+    var d = document.createElement("div");
+    var h = document.createElement("h3"); h.textContent = b.n[lang] || b.n.en; d.appendChild(h);
+    var tel = document.createElement("a"); tel.className = "tel"; tel.href = telHref(b.tel); tel.textContent = b.tel; d.appendChild(tel);
+    var a = document.createElement("address"); a.dir = "ltr"; a.style.textAlign = "start"; a.textContent = b.addr;
+    var acts = document.createElement("div"); acts.className = "acts";
+    var l = document.createElement("a"); l.className = "map"; l.href = mapUrl(b); l.target = "_blank"; l.rel = "noopener"; l.textContent = t("br_map"); acts.appendChild(l);
+    if (b.book) { var bk = document.createElement("a"); bk.className = "book"; bk.href = b.book; bk.target = "_blank"; bk.rel = "noopener"; bk.textContent = t("br_book"); acts.appendChild(bk); }
+    li.appendChild(d); li.appendChild(a); li.appendChild(acts); ul.appendChild(li);
+  });
+}
+
+/* reels play only while visible; nothing autoplays for reduced motion */
+var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var reels = Array.prototype.slice.call(document.querySelectorAll("#reelRow video"));
+function playSafe(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+if (!reduce && "IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) playSafe(en.target); else en.target.pause(); });
+  }, { threshold: 0.4 });
+  reels.forEach(function (v) { io.observe(v); });
+}
+reels.forEach(function (v) { v.addEventListener("click", function () { if (v.paused) playSafe(v); else v.pause(); }); });
+
+function applyLang(l) {
+  lang = I18N[l] ? l : "en";
+  var root = document.documentElement; root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+  document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"); });
+  renderBranches(); syncThemeIcon();
+  try { localStorage.setItem("fa-lang", lang); } catch (e) {}
+}
+document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { applyLang(b.dataset.lang); }); });
+
+/* theme */
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+function currentTheme() {
+  var a = document.documentElement.getAttribute("data-theme");
+  if (a === "dark" || a === "light") return a;
+  return mq && mq.matches ? "dark" : "light";
+}
+function syncThemeIcon() {
+  var dark = currentTheme() === "dark";
+  document.getElementById("icoMoon").hidden = dark;
+  document.getElementById("icoSun").hidden = !dark;
+  document.getElementById("themeBtn").setAttribute("aria-label", t(dark ? "theme_light" : "theme_dark"));
+}
+document.getElementById("themeBtn").addEventListener("click", function () {
+  var next = currentTheme() === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("fa-theme", next); } catch (e) {}
+  syncThemeIcon();
+});
+if (mq && mq.addEventListener) mq.addEventListener("change", syncThemeIcon);
+try { var st = localStorage.getItem("fa-theme"); if (st === "dark" || st === "light") document.documentElement.setAttribute("data-theme", st); } catch (e) {}
+
+/* lightbox */
+var lb = document.getElementById("lb"), lbi = document.getElementById("lbi"), idx = 0;
+function show(i) { idx = (i + ALL.length) % ALL.length; lbi.src = "images/" + ALL[idx] + ".jpg"; }
+function openLb(i) { show(i); lb.hidden = false; document.body.classList.add("lb-open"); document.getElementById("lbx").focus(); }
+function closeLb() { lb.hidden = true; document.body.classList.remove("lb-open"); }
+document.getElementById("lbx").addEventListener("click", closeLb);
+document.getElementById("lbp").addEventListener("click", function () { show(idx - 1); });
+document.getElementById("lbn").addEventListener("click", function () { show(idx + 1); });
+lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+var tx = null, ty = null;
+lb.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+lb.addEventListener("touchend", function (e) {
+  if (tx === null) return;
+  var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(idx + (dx < 0 ? 1 : -1));
+  else if (dy > 90) closeLb();
+}, { passive: true });
+document.addEventListener("keydown", function (e) {
+  if (lb.hidden) return;
+  if (e.key === "Escape") closeLb(); else if (e.key === "ArrowLeft") show(idx - 1); else if (e.key === "ArrowRight") show(idx + 1);
+});
+
+/* copy */
+document.querySelectorAll("[data-copy]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var v = b.getAttribute("data-copy");
+    function done() { b.textContent = t("c_copied"); setTimeout(function () { b.textContent = t("c_copy"); }, 1500); }
+    try { navigator.clipboard.writeText(v).then(done, function () {}); } catch (e) {}
+  });
+});
+
+var saved = null;
+try { saved = localStorage.getItem("fa-lang"); } catch (e) {}
+applyLang(saved || "en");
+</script>
+
+<a href="https://instagram.com/webbydasha" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:9999;font:500 12px/1 system-ui,sans-serif;background:rgba(20,20,20,.78);color:#fff;padding:8px 12px;border-radius:999px;text-decoration:none;backdrop-filter:blur(6px)">Concept website by Dasha · @webbydasha</a>
+</body></html>
